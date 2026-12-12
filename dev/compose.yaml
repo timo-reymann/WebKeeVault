@@ -1,0 +1,32 @@
+# Local dev setup: the app with its own throwaway WebDAV server and a
+# dummy vault (dev/vault.kdbx, master password: "password").
+#
+#   docker compose -f dev/compose.yaml up --build
+#   → http://localhost:8080
+#
+# The WebDAV credentials (dev:dev) are never needed in the browser — the
+# app's /passwords.kdbx proxy route injects them server-side.
+services:
+  vault:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      KW_WEBDAV_PROTOCOL: http
+      KW_WEBDAV_HOST: webdav:8899
+      KW_WEBDAV_AUTH_TYPE: Basic
+      # base64("dev:dev")
+      KW_WEBDAV_AUTH_VALUE: ZGV2OmRldg==
+      KW_WEBDAV_KDBX_PATH: /vault.kdbx
+      KW_FILE_DISPLAY_NAME: Dev Vault
+    depends_on:
+      - webdav
+
+  webdav:
+    image: rclone/rclone:latest
+    # rclone serves strong ETags, which KeeWebX requires for safe saves
+    command: serve webdav /data --addr :8899 --user dev --pass dev
+    volumes:
+      - ./vault.kdbx:/data/vault.kdbx

@@ -64,14 +64,13 @@ services:
 `dev/` contains a self-contained development stack: the app plus a throwaway
 WebDAV server (rclone) holding a dummy vault with sample entries. The vault
 master password is `password`; the WebDAV credentials are `dev:dev` (injected
-server-side, never needed in the browser).
+server-side, never needed in the browser). Regenerate the dummy vault with
+`./dev/generate-vault.py` (runs via uv, dependency resolved from the inline
+PEP 723 metadata).
 
 ```sh
-docker compose -f dev/docker-compose.yml up --build
+docker compose -f dev/compose.yaml up --build
 ```
-
-Then open http://localhost:8080 and click the "Dev Vault" tile. Regenerate
-the dummy vault with `dev/generate-vault.py` (needs `pip install pykeepass`).
 
 ### Set up
 
