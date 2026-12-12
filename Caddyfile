@@ -25,7 +25,7 @@
     "canOpenDemo": false,
     "canOpen": false,
     "canCreate": false,
-    "canOpenStorage": false,
+    "canOpenStorage": true,
     "canOpenGenerator": false,
     "canOpenSettings": false,
     "canRemoveLatest": false
