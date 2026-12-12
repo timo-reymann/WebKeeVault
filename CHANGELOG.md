@@ -1,3 +1,14 @@
+## [2.6.0](https://github.com/timo-reymann/WebKeeVault/compare/2.5.0...2.6.0) (2026-12-12)
+
+### Features
+
+* add local dev setup with dummy vault ([890d6ac](https://github.com/timo-reymann/WebKeeVault/commit/890d6acccd339a377ec2f2bb528fc4753d15ad69))
+* swap KeeWeb UI for KeeWebX ([25a6c43](https://github.com/timo-reymann/WebKeeVault/commit/25a6c435211f7056d16491db6a61a7fcbe3d4bfc))
+
+### Bug Fixes
+
+* commit dev compose file and use uv script metadata ([8cbbcf8](https://github.com/timo-reymann/WebKeeVault/commit/8cbbcf884dc19508bbb2414841d636f21258ea07))
+
 ## [2.5.0](https://github.com/timo-reymann/WebKeeVault/compare/2.4.2...2.5.0) (2026-10-25)
 
 ### Features
