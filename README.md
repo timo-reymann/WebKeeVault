@@ -59,6 +59,20 @@ services:
 
 ## Usage
 
+### Local dev setup
+
+`dev/` contains a self-contained development stack: the app plus a throwaway
+WebDAV server (rclone) holding a dummy vault with sample entries. The vault
+master password is `password`; the WebDAV credentials are `dev:dev` (injected
+server-side, never needed in the browser).
+
+```sh
+docker compose -f dev/docker-compose.yml up --build
+```
+
+Then open http://localhost:8080 and click the "Dev Vault" tile. Regenerate
+the dummy vault with `dev/generate-vault.py` (needs `pip install pykeepass`).
+
 ### Set up
 
 1. Create a user that can only access the minimal permissions around your KDBX-File.
