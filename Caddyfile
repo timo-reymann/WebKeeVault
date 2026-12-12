@@ -1,5 +1,5 @@
 :8080 {
-    root * /opt/keeweb
+    root * /opt/keewebx
 
     file_server
 
