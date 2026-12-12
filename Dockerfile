@@ -25,7 +25,7 @@ RUN sed -i 's/(no-config)/\/config.json/g' app/index.html
 FROM caddy:2.11.9 AS caddy_base
 
 FROM scratch AS files
-COPY --from=keewebx_sources /build /opt/keeweb
+COPY --from=keewebx_sources /build /opt/keewebx
 COPY Caddyfile /etc/caddy/Caddyfile
 
 FROM timoreymann/ubuntu-runtime:26.22

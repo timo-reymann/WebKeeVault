@@ -51,7 +51,7 @@ services:
       KW_WEBDAV_AUTH_VALUE: base64 encoded username:password
       # Path to your kdbx (KeyPass) file on the WebDAV server
       KW_WEBDAV_KDBX_PATH: /path/to/file.kdbx
-      # Used by KeeWeb to display the name of your database
+      # Used by KeeWebX to display the name of your database
       KW_FILE_DISPLAY_NAME: My passwords
     ports:
       - 8080:8080 # this port will also expose your kdbx file WITHOUT authentication, make sure to read [Usage > Secure] in the README!
@@ -73,8 +73,8 @@ file one can easily gain access to all your passwords without your knowledge!
 
 ## Motivation
 
-I love KeePass format, the UI of KeeWeb and the simplicity of WebDav. I use all three of them but sometimes getting a
-file from WebDAV + getting a KeePass client or hopping over to keeweb.info is simply too much work.
+I love KeePass format, the UI of KeeWebX and the simplicity of WebDav. I use all three of them but sometimes getting a
+file from WebDAV + getting a KeePass client or hopping over to keewebx.app is simply too much work.
 
 So lets combine the best of three worlds and just provide a web based interface for just my thing.
 
@@ -104,7 +104,7 @@ docker build . -t timoreymann/web-kee-vault:local
 
 ### Alternatives
 
-- Downloading file ad-hoc and/or configuring KeeWeb/KeePass to load from WebDav.
+- Downloading file ad-hoc and/or configuring KeeWebX/KeePass to load from WebDav.
 
 ### Credits
 
