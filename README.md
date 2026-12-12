@@ -14,13 +14,14 @@ WebKeeVault
 
 ## Features
 
-- simplistic KeeWeb UI
+- simplistic KeeWebX UI
 - easy shared web access
 - hides your webdav endpoint
 
 ## Requirements
 
 - OCI complaint container engine
+- Your KDBX file must be in KDBX 4 format (KeeWebX does not open KDBX 3; convert once via KeePass 2.57+ File → Save As)
 
 ## Installation
 
@@ -108,4 +109,4 @@ docker build . -t timoreymann/web-kee-vault:local
 ### Credits
 
 - [Caddy](https://caddyserver.com/) is used as a simple, yet powerful web server under the hood
-- [KeeWeb](https://keeweb.info/) provides the Web UI part
+- [KeeWebX](https://github.com/gynet/keewebx) provides the Web UI part (itself built on [KeeWeb](https://github.com/keeweb/keeweb) by Antelle)

@@ -2,29 +2,30 @@ FROM scratch AS license
 COPY LICENSE LICENSE
 COPY NOTICE NOTICE
 
-FROM ubuntu AS keeweb_sources
+FROM ubuntu AS keewebx_sources
 WORKDIR /build
 RUN apt-get update -y \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
         curl \
-        ca-certificates \
-        unzip
+        ca-certificates
 
-# renovate: datasource=github-releases depName=keeweb/keeweb
-ARG keeweb_version=v1.18.7
-RUN curl -Ls https://github.com/keeweb/keeweb/releases/download/${keeweb_version}/KeeWeb-$(echo $keeweb_version | cut -c 2-).html.zip --output keeweb.zip \
-    && ls -la \
-    && unzip keeweb.zip -d app \
-    && rm keeweb.zip
+# renovate: datasource=github-releases depName=gynet/keewebx
+ARG keewebx_version=v0.4.16
+RUN curl -Ls https://github.com/gynet/keewebx/releases/download/${keewebx_version}/keewebx-new-${keewebx_version}.tar.gz --output keewebx-new-${keewebx_version}.tar.gz \
+    && curl -Ls https://github.com/gynet/keewebx/releases/download/${keewebx_version}/keewebx-new-${keewebx_version}.tar.gz.sha256 --output keewebx-new-${keewebx_version}.tar.gz.sha256 \
+    && sha256sum -c keewebx-new-${keewebx_version}.tar.gz.sha256 \
+    && mkdir app \
+    && tar -xzf keewebx-new-${keewebx_version}.tar.gz -C app --strip-components=1 \
+    && rm keewebx-new-${keewebx_version}.tar.gz*
 
 COPY web_index.html index.html
-RUN sed -i 's/(no-config)/..\/config.json/g' app/index.html
+RUN sed -i 's/(no-config)/\/config.json/g' app/index.html
 
 FROM caddy:2.11.9 AS caddy_base
 
 FROM scratch AS files
-COPY --from=keeweb_sources /build /opt/keeweb
+COPY --from=keewebx_sources /build /opt/keeweb
 COPY Caddyfile /etc/caddy/Caddyfile
 
 FROM timoreymann/ubuntu-runtime:26.22

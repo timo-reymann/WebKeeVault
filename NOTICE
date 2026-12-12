@@ -3,10 +3,11 @@ The applicable license information is listed below:
 
 ----
 
-Package: KeeWeb
+Package: KeeWebX
 
 MIT License
 
+Copyright (c) 2026 gynet
 Copyright (c) 2021 Antelle https://antelle.net
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -27,8 +28,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Licences of dependencies can be found here:
-https://raw.githubusercontent.com/keeweb/keeweb/master/DEPS-LICENSE
+Licences of bundled dependencies are served with the app at
+/app/THIRD-PARTY-LICENSES.md (source: gynet/keewebx, THIRD-PARTY-LICENSES.md)
 
 ----
 
