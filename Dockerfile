@@ -11,7 +11,7 @@ RUN apt-get update -y \
         ca-certificates
 
 # renovate: datasource=github-releases depName=gynet/keewebx
-ARG keewebx_version=v0.4.18
+ARG keewebx_version=v0.4.19
 RUN curl -Ls https://github.com/gynet/keewebx/releases/download/${keewebx_version}/keewebx-new-${keewebx_version}.tar.gz --output keewebx-new-${keewebx_version}.tar.gz \
     && curl -Ls https://github.com/gynet/keewebx/releases/download/${keewebx_version}/keewebx-new-${keewebx_version}.tar.gz.sha256 --output keewebx-new-${keewebx_version}.tar.gz.sha256 \
     && sha256sum -c keewebx-new-${keewebx_version}.tar.gz.sha256 \
