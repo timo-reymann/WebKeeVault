@@ -1,5 +1,6 @@
 WebKeeVault
 ===
+[![Standard Readme Style](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 [![LICENSE](https://img.shields.io/github/license/timo-reymann/WebKeeVault)](https://github.com/timo-reymann/WebKeeVault/blob/main/LICENSE)
 [![DockerHub](https://img.shields.io/docker/pulls/timoreymann/web-kee-vault)](https://hub.docker.com/r/timoreymann/web-kee-vault)
 [![GitHub Actions](https://github.com/timo-reymann/WebKeeVault/actions/workflows/main.yml/badge.svg)](https://github.com/timo-reymann/WebKeeVault/actions/workflows/main.yml)
@@ -12,18 +13,20 @@ WebKeeVault
     Access your keepass files hosted on WebDAV through the browser
 </p>
 
-## Features
+## Background
 
-- simplistic KeeWebX UI
-- easy shared web access
-- hides your webdav endpoint
+I love KeePass format, the UI of KeeWebX and the simplicity of WebDav. I use all three of them but sometimes getting a
+file from WebDAV + getting a KeePass client or hopping over to keewebx.app is simply too much work.
 
-## Requirements
+So lets combine the best of three worlds and just provide a web based interface for just my thing.
+
+## Install
+
+### Requirements
 
 - OCI complaint container engine
 - Your KDBX file must be in KDBX 4 format (KeeWebX does not open KDBX 3; convert once via KeePass 2.57+ File → Save As)
 
-## Installation
 
 ### with docker-compose
 
@@ -84,24 +87,11 @@ I strongly recommend adding authentication before the application! Use an oauth2
 kdbx file is not publicly available! Even though the encryption used is pretty solid, with enough time and a downloaded
 file one can easily gain access to all your passwords without your knowledge!
 
-## Motivation
+## Features
 
-I love KeePass format, the UI of KeeWebX and the simplicity of WebDav. I use all three of them but sometimes getting a
-file from WebDAV + getting a KeePass client or hopping over to keewebx.app is simply too much work.
-
-So lets combine the best of three worlds and just provide a web based interface for just my thing.
-
-## Contributing
-
-I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
-
-- Reporting a bug
-- Discussing the current state of the configuration
-- Submitting a fix
-- Proposing new features
-- Becoming a maintainer
-
-To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
+- simplistic KeeWebX UI
+- easy shared web access
+- hides your webdav endpoint
 
 ## Development
 
@@ -123,3 +113,18 @@ docker build . -t timoreymann/web-kee-vault:local
 
 - [Caddy](https://caddyserver.com/) is used as a simple, yet powerful web server under the hood
 - [KeeWebX](https://github.com/gynet/keewebx) provides the Web UI part (itself built on [KeeWeb](https://github.com/keeweb/keeweb) by Antelle)
+
+## Contributing
+
+I love your input! I want to make contributing to this project as easy and transparent as possible, whether it's:
+
+- Reporting a bug
+- Discussing the current state of the configuration
+- Submitting a fix
+- Proposing new features
+- Becoming a maintainer
+
+To get started please read the [Contribution Guidelines](./CONTRIBUTING.md).
+
+## License
+This project is licensed under the terms of the [LICENSE](./LICENSE) file.
